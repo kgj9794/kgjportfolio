@@ -64,6 +64,10 @@
   box-sizing: border-box;
   font-family: var(--font-main);
   -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
 
 html, body {
@@ -85,6 +89,10 @@ body {
   min-height: 100vh;
   transition: background-color 0.4s ease, color 0.4s ease;
   word-break: keep-all;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
 
 :focus-visible {
