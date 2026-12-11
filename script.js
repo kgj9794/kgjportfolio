@@ -47,7 +47,7 @@ function sanitizeDomId(prefix, id, index = 0) {
 }
 
 // ========================================================
-// 1. 로딩 중 스크롤/터치/드래그 제어
+// 1. 로딩 및 복사/드래그 제어
 // ========================================================
 let isLoadingActive = true;
 
@@ -73,17 +73,18 @@ window.addEventListener("touchmove", preventDefaultScroll, { passive: false });
 window.addEventListener("keydown", preventScrollKeys, false);
 
 window.addEventListener("dragstart", (e) => {
-  if (isLoadingActive || (e.target && e.target.tagName === "IMG")) {
-    e.preventDefault();
-    return false;
-  }
+  e.preventDefault();
+  return false;
 }, { passive: false });
 
 window.addEventListener("selectstart", (e) => {
-  if (isLoadingActive) {
-    e.preventDefault();
-    return false;
-  }
+  e.preventDefault();
+  return false;
+}, { passive: false });
+
+window.addEventListener("copy", (e) => {
+  e.preventDefault();
+  return false;
 }, { passive: false });
 
 // ========================================================
